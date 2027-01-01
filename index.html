@@ -12,6 +12,7 @@
     content="internet rakyat, Internet Rakyat, IRA, internet rakyat salatiga, wifi salatiga, pasang wifi salatiga 100rb, internet murah salatiga, 5G FWA salatiga">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#C81837">
+  <link rel="canonical" href="https://internet-rakyat-salatiga.vercel.app/">
   <link rel="icon" type="image/png" href="assets/plates/ira-logo-red.png">
   <link rel="apple-touch-icon" href="assets/plates/ira-logo-red.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +22,7 @@
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://internet-rakyat-salatiga.vercel.app/">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Internet Rakyat Salatiga (IRA)">
   <meta property="og:title" content="Internet Rakyat Salatiga (IRA) — WiFi 100 Mbps Rp100.000/Bulan">
@@ -145,15 +147,7 @@
             </svg>
             <span>
               Dipercaya
-              <strong class="gacha-counter">
-                <span class="gacha-digit"><span class="gacha-reel"
-                    style="--delay:0ms"><span>0</span><span>4</span><span>7</span><span>1</span><span>8</span><span>5</span><span>9</span><span>2</span></span></span><span
-                  class="gacha-digit"><span class="gacha-reel"
-                    style="--delay:120ms"><span>3</span><span>8</span><span>1</span><span>6</span><span>9</span><span>4</span><span>7</span><span>0</span></span></span><span
-                  class="gacha-digit"><span class="gacha-reel"
-                    style="--delay:240ms"><span>5</span><span>2</span><span>9</span><span>4</span><span>1</span><span>7</span><span>3</span><span>0</span></span></span><span
-                  class="gacha-plus">++</span>
-              </strong>
+              <strong class="gacha-counter" data-gacha="200">200++</strong>
               <strong>Client di Salatiga</strong> &bull; 20 Menit Siap Pakai
             </span>
           </div>
@@ -384,11 +378,10 @@
           <img src="assets/plates/ira-logo-red.png" alt="Logo IRA Salatiga" width="42" height="42">
           <div>
             <strong>Internet Rakyat Salatiga</strong>
-            <span class="footer-tagline">Mitra Area Salatiga &bull; 200++ Client Aktif</span>
+            <span class="footer-tagline">Mitra Penjualan Area Salatiga &bull; 200++ Client Aktif</span>
           </div>
         </div>
-        <p class="footer-desc">Layanan internet rumah tanpa kabel (5G FWA) dari Internet Rakyat (PT. Telemedia
-          Komunikasi Pratama). Hasil peta adalah perkiraan cakupan sebelum dicek titik koordinat oleh admin.</p>
+        <p class="footer-desc">Halaman informasi &amp; pendaftaran mitra penjualan area Salatiga untuk layanan Internet Rakyat (PT. Telemedia Komunikasi Pratama). Hasil peta adalah perkiraan cakupan sebelum dicek titik koordinat oleh admin.</p>
       </div>
 
       <div class="footer-col-links">
@@ -410,7 +403,7 @@
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <span>&copy; 2026 Internet Rakyat Salatiga (IRA Salatiga)</span>
+      <span>&copy; 2027 Internet Rakyat Salatiga &mdash; Mitra Area Salatiga</span>
       <span>Rp100.000 / 30 Hari &bull; Gratis Pasang &amp; Modem Wi-Fi 6</span>
     </div>
   </footer>
@@ -419,6 +412,41 @@
     target="_blank" rel="noopener">
     Chat WhatsApp Cek Lokasi (0822-6052-7943) &rarr;
   </a>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var el = document.querySelector('[data-gacha="200"]');
+      if (!el) return;
+      var reels = [
+        ['0', '4', '7', '1', '8', '5', '9', '2'],
+        ['3', '8', '1', '6', '9', '4', '7', '0'],
+        ['5', '2', '9', '4', '1', '7', '3', '0']
+      ];
+      el.setAttribute('aria-label', '200++');
+      el.textContent = '';
+      reels.forEach(function (digits, idx) {
+        var digit = document.createElement('span');
+        digit.className = 'gacha-digit';
+        digit.setAttribute('aria-hidden', 'true');
+        var reel = document.createElement('span');
+        reel.className = 'gacha-reel';
+        reel.style.setProperty('--delay', (idx * 120) + 'ms');
+        digits.forEach(function (d) {
+          var s = document.createElement('span');
+          s.textContent = d;
+          reel.appendChild(s);
+        });
+        digit.appendChild(reel);
+        el.appendChild(digit);
+      });
+      var plus = document.createElement('span');
+      plus.className = 'gacha-plus';
+      plus.setAttribute('aria-hidden', 'true');
+      plus.textContent = '++';
+      el.appendChild(plus);
+    })();
+  </script>
 </body>
 
 </html>
